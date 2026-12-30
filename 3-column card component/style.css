@@ -1,0 +1,90 @@
+:root{
+    --radius: 0.75rem;
+    --transition-time: 0.2s;
+}
+
+body {
+    font-family: Arial;
+    text-wrap: balance;
+     margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem; 
+    box-sizing: border-box;
+}
+
+#sedans{
+    --color: rgb(255, 153, 0);
+    background-color: var(--color);
+    grid-area: se;
+    //border-radius: var(--radius) 0px 0px var(--radius);
+}
+
+#suvs {
+    --color: rgb(0, 109, 117);
+    background-color: var(--color);
+    grid-area: su;
+}
+
+#luxury {
+    --color: rgb(0, 55, 59);
+    background-color: var(--color);
+    grid-area: lu;
+    //border-radius: 0px var(--radius) var(--radius) 0px;
+}
+
+#container{
+    max-width: 85%;
+    display: grid;
+    grid-template-areas: "se su lu ";
+    grid-template-columns: repeat(3, minmax(0, 1fr)); 
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
+.section {
+    padding: 2rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.section  button {
+    border-radius: 2rem;
+    border-style: solid;
+    border-width: 2px;
+    color: var(--color);
+    width: 7rem;
+    height: 2.3rem;
+    margin-top: 3rem;
+    border-color: white;
+    transition: background-color var(--transition-time) ease, color var(--transition-time) ease, border var(--transition-time) ease;
+}
+
+.section button:active{
+    background-color: var(--color);
+    color: white; 
+    
+}
+
+.section button:hover{
+    cursor: pointer;
+}
+
+p{
+    font-weight: 100;
+}
+
+@media (max-width: 768px){
+    #container{
+        width: 90vw;
+        display: grid;
+        grid-template-areas: "se"
+         "su"
+         "lu";
+        grid-template-columns: repeat(1, minmax(0, 1fr)); 
+    }
+}

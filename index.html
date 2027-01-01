@@ -1,34 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <title>3-column preview card component</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" href="images/favicon-32x32.png">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Trading's Projects</title>
+    </head>
     <body>
-        <div id="container">
-            <div class="section" id="sedans">
-                <img src="images/icon-sedans.svg">
-                <h1>SEDANS</h1>
-                <p>Choose a sedan for its affordability and excellent fuel economy. Ideal for cruising in the city or on your next road trip.</p>
-                <button>Learn more</button>
-            </div>
+        <h1 style="font-size: 2rem;">A list of projects undertaken from <a href="https://www.frontendmentor.io/challenges" target="_blank">FrontendMentor</a>:</h1>
+        
+        <ul id="mainList"></ul>
 
-            <div class="section" id="suvs">
-                <img src="images/icon-suvs.svg">
-                <h1>SUVS</h1>
-                <p>Take an SUV for its spacious interior, power, and versatility. Perfect for your next family vacation and off-road adventures.</p>
-                <button>Learn more</button>
-            </div>
+        <script>
+            const mainList = document.getElementById("mainList");
 
-            <div class="section" id="luxury">
-                <img src="images/icon-luxury.svg">
-                <h1>LUXURY</h1>
-                <p>Cruise in the best car brands without the bloated prices. Enjoy the enhanced comfort of a luxury rental and arrive in style.</p>
-                <button>Learn more</button>
-            </div>
-        </div>
+            const projectList = ["3-column-card-preview"];
+            const linkPrefix = "https://trading8423.github.io/";
 
-        <script src="main.js"></script>
+            projectList.forEach(function(currentValue){
+                let listItem = document.createElement("li");
+                let aTag = document.createElement("a");
+
+                mainList.appendChild(listItem);
+                listItem.appendChild(aTag);
+                
+                aTag.href = `${linkPrefix}${currentValue}/index.html`;
+                aTag.textContent = currentValue;
+                aTag.target = "_blank";
+            });
+        </script>
     </body>
 </html>
